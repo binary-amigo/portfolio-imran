@@ -4,12 +4,23 @@ const ROWS = 20
 const TICK = 95
 
 type Rgb = [number, number, number]
-const CALM: Rgb[] = [[14, 14, 226], [32, 34, 255], [62, 72, 255], [104, 120, 255], [152, 168, 255], [203, 212, 255], [255, 255, 255]]
 const FIRE: Rgb[] = [[196, 22, 4], [228, 38, 14], [255, 70, 36], [255, 112, 66], [255, 160, 112], [255, 210, 178], [255, 255, 255]]
 
-/** Colour scale for the current state: blue when healthy, red when on fire. */
-const ramp = (level: number) =>
-  CALM.map((c, i) => `rgb(${c.map((v, k) => Math.round(v + (FIRE[i][k] - v) * level)).join(' ')})`)
+const hex = (v: string): Rgb => {
+  const n = parseInt(v.trim().slice(1), 16)
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+}
+const mix = (a: Rgb, b: Rgb, t: number) => a.map((v, i) => Math.round(v + (b[i] - v) * t)) as Rgb
+
+/** Colour scale for the current state: the palette's own colours when healthy, red when on fire. */
+function ramp(el: Element, level: number) {
+  const css = getComputedStyle(el)
+  const [lo, mid, hi] = ['--h0', '--h1', '--h2'].map((n) => hex(css.getPropertyValue(n)))
+  return FIRE.map((fire, i) => {
+    const calm = i < 3 ? mix(lo, mid, i / 3) : mix(mid, hi, (i - 3) / 3)
+    return `rgb(${mix(calm, fire, level).join(' ')})`
+  })
+}
 
 /** One column of the heatmap: how many requests landed in each latency bucket. */
 function column(t: number, level: number) {
@@ -47,7 +58,7 @@ export default function Heatmap({ heat }: { heat: RefObject<number> }) {
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height)
-      const colours = ramp(Math.min(1, level * 1.15))
+      const colours = ramp(canvas, Math.min(1, level * 1.15))
       const gap = Math.max(1.5, cell * 0.12)
       cols.forEach((col, c) => {
         const x = width - (cols.length - c) * cell

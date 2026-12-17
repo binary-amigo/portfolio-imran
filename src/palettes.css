@@ -1,0 +1,37 @@
+/* Each palette fills the same set of tokens. h0 to h2 colour the heatmap, empty to busy. */
+:root, [data-palette='light'] {
+  color-scheme: light;
+  --page: #ededf0; --text: #111114; --soft: #5d5d68; --tile: #fff; --raised: #ededf0;
+  --brand: #111114; --brand-ink: #fff; --btn: #ff5c1f; --btn-ink: #111114;
+  --accent: #ff5c1f; --accent-ink: #111114; --strong: #111114;
+  --alt: #ffd9c7; --alt-ink: #111114; --alt-soft: #57392d; --alt-in: #ffc3a8;
+  --bad: #111114;
+  --h0: #222227; --h1: #8a3a1c; --h2: #ffb38f;
+}
+[data-palette='forest'] {
+  color-scheme: light;
+  --page: #e9eee0; --text: #12291f; --soft: #52685c; --tile: #fbfdf6; --raised: #e0e8d3;
+  --brand: #124232; --brand-ink: #f6fbe9; --btn: #d3f26a; --btn-ink: #12291f;
+  --accent: #1d6b4f; --accent-ink: #fff; --strong: #12291f;
+  --alt: #d3f26a; --alt-ink: #12291f; --alt-soft: #3a5030; --alt-in: #bddd52;
+  --bad: #ff4a33;
+  --h0: #19503d; --h1: #4f9a5a; --h2: #e2fa8c;
+}
+[data-palette='pink'] {
+  color-scheme: light;
+  --page: #fff; --text: #3d0717; --soft: #84525f; --tile: #ffeaf0; --raised: #fff;
+  --brand: #ff9dbd; --brand-ink: #3d0717; --btn: #3d0717; --btn-ink: #fff;
+  --accent: #c4123f; --accent-ink: #fff; --strong: #3d0717;
+  --alt: #3d0717; --alt-ink: #fff; --alt-soft: #f0bccb; --alt-in: #5c1128;
+  --bad: #ff8a1f;
+  --h0: #ffadc8; --h1: #f0517f; --h2: #8f0a2d;
+}
+[data-palette='yellow'] {
+  color-scheme: light;
+  --page: #fff; --text: #0c0c0c; --soft: #5c5c57; --tile: #f1f1ec; --raised: #fff;
+  --brand: #ffd400; --brand-ink: #0c0c0c; --btn: #0c0c0c; --btn-ink: #fff;
+  --accent: #ffd400; --accent-ink: #0c0c0c; --strong: #0c0c0c;
+  --alt: #0c0c0c; --alt-ink: #fff; --alt-soft: #c4c4bc; --alt-in: #2a2a28;
+  --bad: #ee3a22;
+  --h0: #ffdf40; --h1: #c98a00; --h2: #0c0c0c;
+}
