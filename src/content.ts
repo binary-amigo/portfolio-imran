@@ -1,50 +1,58 @@
 export const links = {
   github: 'https://github.com/binary-amigo',
+  email: 'imrankh8602@gmail.com',
   resume:
     'https://drive.google.com/file/d/14-F1AbZ6qMOLkk71AReigS6zPDEDKRhY/view?usp=sharing',
-  aceprep: 'https://github.com/binary-amigo/Aceprep',
 }
 
-export type Visual = 'agent' | 'alert' | 'checks' | 'browser' | 'mobile' | 'trace'
+export type Visual = 'tutor' | 'ladder' | 'chat' | 'verify' | 'notes'
 
-export const work: { name: string; text: string; stack: string; visual: Visual; wide?: boolean }[] = [
+/** `code` is only set for public repos, so visitors never hit a 404. */
+export const projects: {
+  name: string
+  text: string
+  stack: string
+  visual: Visual
+  size: string
+  code?: string
+}[] = [
   {
-    name: 'AI SRE assistant',
-    text: 'An LLM-powered assistant and MCP server that let AI agents query live telemetry to investigate incidents.',
-    stack: 'LLMs, MCP, Go',
-    visual: 'agent',
-    wide: true,
+    name: 'Socratic Tutor',
+    text: "Teaches you any topic by asking one question at a time, with Claude as the tutor. Your level only goes up when you can recall the answer. Built on Jane Street's open-source tutoring skill.",
+    stack: 'React, Node, Postgres, Claude',
+    visual: 'tutor',
+    size: 'white big',
+    code: 'https://github.com/binary-amigo/socratic-tutor',
   },
   {
-    name: 'Alert engine',
-    text: 'PromQL-based rules that reach people in Slack, Teams and PagerDuty.',
-    stack: 'Prometheus, PromQL',
-    visual: 'alert',
+    name: 'Word Ladder',
+    text: 'A word game. Change one letter at a time until you reach the target, in as few moves as you can. There is a new daily puzzle for everyone.',
+    stack: 'React, TypeScript, Tailwind',
+    visual: 'ladder',
+    size: 'brand mid',
   },
   {
-    name: 'Synthetic monitoring',
-    text: 'A Go scheduler that runs Puppeteer checks and stores every result.',
-    stack: 'Go, Puppeteer, PostgreSQL',
-    visual: 'checks',
+    name: 'Sticky Notes',
+    text: 'Desktop notes for Ubuntu that float above your windows, or sit quietly behind them.',
+    stack: 'Python, GTK, Flatpak',
+    visual: 'notes',
+    size: 'small',
+    code: 'https://github.com/binary-amigo/sticky-notes',
   },
   {
-    name: 'Browser monitoring',
-    text: 'An npm SDK, ingestion APIs, dashboards, query tuning and source maps.',
-    stack: 'TypeScript, Go, React, ClickHouse',
-    visual: 'browser',
+    name: 'AcePrep',
+    text: 'Mock interviews with an AI that asks follow-up questions, plus a question bank.',
+    stack: 'React, Node, MongoDB, Gemini',
+    visual: 'chat',
+    size: 'small',
+    code: 'https://github.com/binary-amigo/Aceprep',
   },
   {
-    name: 'Mobile monitoring',
-    text: 'The telemetry pipeline for mobile apps, built as an intern.',
-    stack: 'Kafka, ClickHouse',
-    visual: 'mobile',
-  },
-  {
-    name: 'APM and runtimes',
-    text: 'Distributed tracing, plus Java and .NET runtime monitoring through OpenTelemetry.',
-    stack: 'OpenTelemetry, Java, .NET',
-    visual: 'trace',
-    wide: true,
+    name: 'Email Verifier',
+    text: 'Checks whether an email address really exists, without sending it anything.',
+    stack: 'Next.js, TypeScript, Docker',
+    visual: 'verify',
+    size: 'small',
   },
 ]
 
@@ -61,7 +69,7 @@ export const history = [
   {
     when: 'Jun 2025 to now',
     what: 'Software Development Engineer',
-    where: 'Codifinary Technologies (CodeXray.io), Bengaluru',
+    where: 'Codifinary Technologies, Bengaluru',
   },
   {
     when: 'Feb to May 2025',

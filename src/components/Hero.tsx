@@ -22,8 +22,8 @@ export default function Hero() {
     <div className={onFire ? 'grid hero on-fire' : 'grid hero'}>
       <div className="tile brand intro">
         <p className="pitch">
-          Founding engineer at an observability startup. I build telemetry pipelines, monitoring
-          products and AI agents that help engineers investigate incidents.
+          Hi, I'm a software engineer in Bengaluru. I like building AI tools that are actually
+          useful, small apps I want to use myself, and the odd word game.
         </p>
         <div>
           <h1>Imran Khan</h1>
@@ -51,12 +51,12 @@ export default function Hero() {
         </div>
       </section>
 
+      <a className="tile third fact" href="#projects">
+        <span>Latest project</span>
+        <strong>Socratic Tutor</strong>
+      </a>
       <div className="tile third fact">
-        <span>Now</span>
-        <strong>Building CodeXray.io</strong>
-      </div>
-      <div className="tile third fact">
-        <span>Bengaluru, India</span>
+        <span>My time in Bengaluru</span>
         <strong><LocalTime /></strong>
       </div>
       <a className="tile third fact white" href="#contact">

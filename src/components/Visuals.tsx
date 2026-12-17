@@ -1,73 +1,63 @@
 import type { Visual } from '../content'
 
-const Agent = () => (
-  <div className="v-agent">
-    <p>Why is checkout slow?</p>
+const levels = [['Recursion', 4], ['Big O', 3], ['Hash maps', 1]] as const
+
+const Tutor = () => (
+  <div className="art v-tutor">
+    <p>What has to be true for a recursive function to stop?</p>
     <ul>
-      <li>Read the traces</li>
-      <li>Checked the metrics</li>
-      <li>Searched the logs</li>
+      {levels.map(([name, level]) => (
+        <li key={name}>
+          {name}
+          <div>{[1, 2, 3, 4, 5].map((n) => <i key={n} className={n <= level ? 'on' : ''} />)}</div>
+        </li>
+      ))}
     </ul>
-    <p className="answer">A missing database index.</p>
   </div>
 )
 
-const Alert = () => (
-  <div className="v-alert">
-    <svg viewBox="0 0 240 90" aria-hidden="true">
-      <line x1="0" y1="34" x2="240" y2="34" className="limit" />
-      <path d="M0 70 L30 64 L60 72 L90 60 L120 66 L150 52 L176 34 L200 10 L222 18 L240 6" />
-    </svg>
-    <ul><li>Slack</li><li>Teams</li><li>PagerDuty</li></ul>
-  </div>
-)
+/** Each word with the index of the letter that just changed. */
+const rungs = [['CAT', -1], ['COT', 1], ['DOT', 0], ['DOG', 2]] as const
 
-const Checks = () => (
-  <div className="v-checks">
-    {Array.from({ length: 40 }, (_, i) => <i key={i} className={i === 26 || i === 27 ? 'down' : ''} />)}
-  </div>
-)
-
-const Browser = () => (
-  <div className="v-browser">
-    <div><i /><i /><i /></div>
-    <svg viewBox="0 0 240 80" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 80 L0 52 C30 44 40 20 70 26 S110 60 140 46 S190 8 240 18 L240 80 Z" />
-    </svg>
-  </div>
-)
-
-const Mobile = () => (
-  <div className="v-mobile">
-    <i className="phone" />
-    <span />
-    <b>Kafka</b>
-    <span />
-    <i className="db"><u /><u /><u /></i>
-  </div>
-)
-
-const spans = [
-  ['Browser request', 0, 100], ['Java service', 6, 88], ['.NET service', 16, 34], ['SQL query', 52, 38],
-] as const
-
-const Trace = () => (
-  <div className="v-trace">
-    {spans.map(([name, left, width]) => (
-      <div key={name}>
-        <span>{name}</span>
-        <div><i style={{ left: `${left}%`, width: `${width}%` }} /></div>
+const Ladder = () => (
+  <div className="art v-ladder">
+    {rungs.map(([word, changed]) => (
+      <div key={word}>
+        {[...word].map((letter, i) => <b key={i} className={i === changed ? 'new' : ''}>{letter}</b>)}
       </div>
     ))}
   </div>
 )
 
+const Notes = () => (
+  <div className="art v-notes">
+    <p>Behind your windows</p>
+    <div />
+    <p>On top of everything</p>
+  </div>
+)
+
+const Chat = () => (
+  <div className="art v-chat">
+    <p>How would you speed up a slow API?</p>
+    <p className="me">Add a cache.</p>
+    <p>When would that cache be wrong?</p>
+  </div>
+)
+
+const Verify = () => (
+  <div className="art v-verify">
+    <p>someone@example.com</p>
+    <ul><li>Mail server found</li><li>Mailbox exists</li><li>No mail sent</li></ul>
+  </div>
+)
+
 const map: Record<Visual, () => React.JSX.Element> = {
-  agent: Agent, alert: Alert, checks: Checks, browser: Browser, mobile: Mobile, trace: Trace,
+  tutor: Tutor, ladder: Ladder, notes: Notes, chat: Chat, verify: Verify,
 }
 
-/** Small illustration of what each product does. Decorative: the text beside it says the same. */
+/** Small sample of each project. Decorative: the text below says the same. */
 export default function Illustration({ kind }: { kind: Visual }) {
   const Art = map[kind]
-  return <div className="art" aria-hidden="true"><Art /></div>
+  return <div aria-hidden="true" style={{ display: 'contents' }}><Art /></div>
 }

@@ -2,8 +2,8 @@ import { history, skills } from '../content'
 
 export default function About() {
   return (
-    <section id="skills">
-      <h2>Skills and experience</h2>
+    <section id="about">
+      <h2>A bit about me</h2>
       <div className="grid">
         <dl className="tile skills">
           {skills.map(([group, list]) => (
@@ -22,6 +22,14 @@ export default function About() {
             </li>
           ))}
         </ol>
+        <div className="tile job">
+          <h3>My day job</h3>
+          <p>
+            I'm a founding engineer at an observability startup. I work across Go services, React
+            dashboards and data pipelines, and on an AI assistant that helps engineers find out why
+            something broke.
+          </p>
+        </div>
       </div>
     </section>
   )
