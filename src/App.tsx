@@ -1,7 +1,6 @@
 import About from './components/About'
 import Contact from './components/Contact'
 import Hero from './components/Hero'
-import PalettePicker from './components/PalettePicker'
 import Projects from './components/Projects'
 import Work from './components/Work'
 
@@ -21,7 +20,6 @@ export default function App() {
         <About />
       </main>
       <Contact />
-      {import.meta.env.MODE === 'single' && <PalettePicker />}
     </div>
   )
 }
