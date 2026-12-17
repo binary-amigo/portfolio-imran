@@ -2,7 +2,14 @@ import { useEffect, useRef, type RefObject } from 'react'
 
 const ROWS = 20
 const TICK = 95
-const RAMP = ['#24164f', '#3b1f78', '#6a2596', '#a82c94', '#e2437a', '#ff7a4f', '#ffb545', '#ffe9a3']
+
+type Rgb = [number, number, number]
+const CALM: Rgb[] = [[14, 14, 226], [32, 34, 255], [62, 72, 255], [104, 120, 255], [152, 168, 255], [203, 212, 255], [255, 255, 255]]
+const FIRE: Rgb[] = [[196, 22, 4], [228, 38, 14], [255, 70, 36], [255, 112, 66], [255, 160, 112], [255, 210, 178], [255, 255, 255]]
+
+/** Colour scale for the current state: blue when healthy, red when on fire. */
+const ramp = (level: number) =>
+  CALM.map((c, i) => `rgb(${c.map((v, k) => Math.round(v + (FIRE[i][k] - v) * level)).join(' ')})`)
 
 /** One column of the heatmap: how many requests landed in each latency bucket. */
 function column(t: number, level: number) {
@@ -40,6 +47,7 @@ export default function Heatmap({ heat }: { heat: RefObject<number> }) {
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height)
+      const colours = ramp(Math.min(1, level * 1.15))
       const gap = Math.max(1.5, cell * 0.12)
       cols.forEach((col, c) => {
         const x = width - (cols.length - c) * cell
@@ -49,7 +57,7 @@ export default function Heatmap({ heat }: { heat: RefObject<number> }) {
             const d = Math.hypot(x + cell / 2 - pointer.x, y + cell / 2 - pointer.y) / cell
             if (d < 4.5) v = Math.min(1, v + (1 - d / 4.5) * 0.8)
           }
-          ctx.fillStyle = RAMP[Math.min(RAMP.length - 1, Math.floor(v * RAMP.length))]
+          ctx.fillStyle = colours[Math.min(colours.length - 1, Math.floor(v * colours.length))]
           ctx.beginPath()
           ctx.roundRect(x, y, cell - gap, cell - gap, cell * 0.18)
           ctx.fill()

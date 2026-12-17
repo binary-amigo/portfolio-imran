@@ -3,10 +3,10 @@ import { useIncident } from '../useIncident'
 import Heatmap from './Heatmap'
 
 export default function Hero() {
-  const { steps, running, heat, start } = useIncident()
+  const { steps, running, onFire, heat, start } = useIncident()
 
   return (
-    <header className="hero">
+    <header className={onFire ? 'hero on-fire' : 'hero'}>
       <nav className="nav" aria-label="Main">
         <a href="#work">Work</a>
         <a href="#projects">Projects</a>

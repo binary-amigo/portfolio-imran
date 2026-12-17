@@ -14,6 +14,7 @@ const script: { at: number; step: Step; heat?: number }[] = [
 export function useIncident() {
   const [steps, setSteps] = useState<Step[]>([])
   const [running, setRunning] = useState(false)
+  const [onFire, setOnFire] = useState(false)
   const heat = useRef(0)
   const timers = useRef<number[]>([])
 
@@ -21,10 +22,14 @@ export function useIncident() {
     timers.current.forEach(clearTimeout)
     setSteps([])
     setRunning(true)
+    setOnFire(true)
     heat.current = 1
     timers.current = script.map(({ at, step, heat: h }, i) =>
       window.setTimeout(() => {
-        if (h !== undefined) heat.current = h
+        if (h !== undefined) {
+          heat.current = h
+          setOnFire(h > 0)
+        }
         setSteps((s) => [...s, step])
         if (i === script.length - 1) setRunning(false)
       }, at),
@@ -33,5 +38,5 @@ export function useIncident() {
 
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
-  return { steps, running, heat, start }
+  return { steps, running, onFire, heat, start }
 }

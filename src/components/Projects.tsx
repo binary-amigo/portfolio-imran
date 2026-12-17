@@ -5,7 +5,7 @@ export default function Projects() {
     <section id="projects" className="section">
       <h2>Side projects</h2>
       <div className="projects">
-        <article className="project amber">
+        <article className="project white">
           <div>
             <h3>AcePrep</h3>
             <p>
@@ -22,7 +22,7 @@ export default function Projects() {
           </div>
         </article>
 
-        <article className="project violet">
+        <article className="project blue">
           <div>
             <h3>Email Verifier</h3>
             <p>
