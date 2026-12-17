@@ -2,10 +2,10 @@ import { history, skills } from '../content'
 
 export default function About() {
   return (
-    <section id="skills" className="section about">
-      <div>
-        <h2>Skills</h2>
-        <dl className="rows">
+    <section id="skills">
+      <h2>Skills and experience</h2>
+      <div className="grid">
+        <dl className="tile skills">
           {skills.map(([group, list]) => (
             <div key={group}>
               <dt>{group}</dt>
@@ -13,20 +13,15 @@ export default function About() {
             </div>
           ))}
         </dl>
-      </div>
-      <div>
-        <h2>Experience</h2>
-        <ul className="rows">
+        <ol className="tile history">
           {history.map((h) => (
             <li key={h.what}>
-              <span className="when">{h.when}</span>
-              <div>
-                <h3>{h.what}</h3>
-                <p>{h.where}</p>
-              </div>
+              <span>{h.when}</span>
+              <h3>{h.what}</h3>
+              <p>{h.where}</p>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   )

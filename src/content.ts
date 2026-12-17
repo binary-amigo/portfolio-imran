@@ -5,37 +5,46 @@ export const links = {
   aceprep: 'https://github.com/binary-amigo/Aceprep',
 }
 
-/** `path` is how data moves through each product, in order. */
-export const work = [
+export type Visual = 'agent' | 'alert' | 'checks' | 'browser' | 'mobile' | 'trace'
+
+export const work: { name: string; text: string; stack: string; visual: Visual; wide?: boolean }[] = [
   {
     name: 'AI SRE assistant',
     text: 'An LLM-powered assistant and MCP server that let AI agents query live telemetry to investigate incidents.',
-    path: ['AI agent', 'MCP server', 'Live telemetry'],
-  },
-  {
-    name: 'Browser monitoring',
-    text: 'Real-user monitoring from end to end: the npm SDK, ingestion APIs, dashboards, ClickHouse query tuning and source-map support.',
-    path: ['npm SDK', 'Go APIs', 'ClickHouse', 'React'],
-  },
-  {
-    name: 'Synthetic monitoring',
-    text: 'A Go scheduler that runs Puppeteer-based checks and stores every result.',
-    path: ['Go scheduler', 'Puppeteer', 'PostgreSQL'],
+    stack: 'LLMs, MCP, Go',
+    visual: 'agent',
+    wide: true,
   },
   {
     name: 'Alert engine',
-    text: 'PromQL-based alert rules that reach people in Slack, Microsoft Teams and PagerDuty.',
-    path: ['Prometheus', 'PromQL rules', 'Slack, Teams, PagerDuty'],
+    text: 'PromQL-based rules that reach people in Slack, Teams and PagerDuty.',
+    stack: 'Prometheus, PromQL',
+    visual: 'alert',
+  },
+  {
+    name: 'Synthetic monitoring',
+    text: 'A Go scheduler that runs Puppeteer checks and stores every result.',
+    stack: 'Go, Puppeteer, PostgreSQL',
+    visual: 'checks',
+  },
+  {
+    name: 'Browser monitoring',
+    text: 'An npm SDK, ingestion APIs, dashboards, query tuning and source maps.',
+    stack: 'TypeScript, Go, React, ClickHouse',
+    visual: 'browser',
+  },
+  {
+    name: 'Mobile monitoring',
+    text: 'The telemetry pipeline for mobile apps, built as an intern.',
+    stack: 'Kafka, ClickHouse',
+    visual: 'mobile',
   },
   {
     name: 'APM and runtimes',
     text: 'Distributed tracing, plus Java and .NET runtime monitoring through OpenTelemetry.',
-    path: ['Java and .NET', 'OpenTelemetry', 'Traces'],
-  },
-  {
-    name: 'Mobile app monitoring',
-    text: 'The telemetry pipeline for mobile apps, with domain allow-listing at intake. I built this as an intern.',
-    path: ['Mobile app', 'Kafka', 'ClickHouse'],
+    stack: 'OpenTelemetry, Java, .NET',
+    visual: 'trace',
+    wide: true,
   },
 ]
 
@@ -60,8 +69,8 @@ export const history = [
     where: 'Codifinary Technologies, remote',
   },
   {
-    when: 'B.Tech',
+    when: 'B.Tech, CGPA 8.45',
     what: 'Computer Science and Engineering',
-    where: 'Lakshmi Narain College of Technology Excellence, Bhopal. CGPA 8.45',
+    where: 'Lakshmi Narain College of Technology Excellence, Bhopal',
   },
 ]

@@ -1,20 +1,40 @@
+import { useEffect, useState } from 'react'
 import { links } from '../content'
 import { useIncident } from '../useIncident'
 import Heatmap from './Heatmap'
+
+const clock = () =>
+  new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' }).format(new Date())
+
+function LocalTime() {
+  const [time, setTime] = useState(clock)
+  useEffect(() => {
+    const id = setInterval(() => setTime(clock()), 5000)
+    return () => clearInterval(id)
+  }, [])
+  return <>{time}</>
+}
 
 export default function Hero() {
   const { steps, running, onFire, heat, start } = useIncident()
 
   return (
-    <header className={onFire ? 'hero on-fire' : 'hero'}>
-      <nav className="nav" aria-label="Main">
-        <a href="#work">Work</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
+    <div className={onFire ? 'grid hero on-fire' : 'grid hero'}>
+      <div className="tile brand intro">
+        <p className="pitch">
+          Founding engineer at an observability startup. I build telemetry pipelines, monitoring
+          products and AI agents that help engineers investigate incidents.
+        </p>
+        <div>
+          <h1>Imran Khan</h1>
+          <div className="actions">
+            <a className="btn solid" href={links.resume} target="_blank" rel="noopener">Resume</a>
+            <a className="btn" href={links.github} target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
 
-      <div className="stage">
+      <section className="tile brand live" aria-label="Simulated incident">
         <Heatmap heat={heat} />
         <div className="log" role="log" aria-live="polite">
           {steps.map((s) => (
@@ -23,25 +43,26 @@ export default function Hero() {
             </p>
           ))}
         </div>
-      </div>
-
-      <div className="intro">
-        <h1>Imran Khan</h1>
-        <div className="pitch">
-          <p>
-            Founding engineer at an observability startup in Bengaluru. I build telemetry pipelines,
-            monitoring products and AI agents that help engineers investigate incidents.
-          </p>
-          <div className="actions">
-            <button className="btn hot" onClick={start} disabled={running}>
-              {running ? 'Investigating' : steps.length ? 'Break it again' : 'Break production'}
-            </button>
-            <a className="btn" href={links.resume} target="_blank" rel="noopener">Resume</a>
-            <a className="btn" href={links.github} target="_blank" rel="noopener">GitHub</a>
-          </div>
-          <p className="hint">The chart is simulated. Go ahead, press it.</p>
+        <div className="live-bar">
+          <p>{running ? 'An AI agent is on it.' : 'Simulated request latency. All quiet.'}</p>
+          <button className="btn solid" onClick={start} disabled={running}>
+            {running ? 'Investigating' : steps.length ? 'Break it again' : 'Break production'}
+          </button>
         </div>
+      </section>
+
+      <div className="tile third fact">
+        <span>Now</span>
+        <strong>Building CodeXray.io</strong>
       </div>
-    </header>
+      <div className="tile third fact">
+        <span>Bengaluru, India</span>
+        <strong><LocalTime /></strong>
+      </div>
+      <a className="tile third fact white" href="#contact">
+        <span>Open to roles</span>
+        <strong>India or remote</strong>
+      </a>
+    </div>
   )
 }

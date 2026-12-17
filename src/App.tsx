@@ -6,14 +6,20 @@ import Work from './components/Work'
 
 export default function App() {
   return (
-    <>
-      <Hero />
+    <div className="page">
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
       <main>
+        <Hero />
         <Work />
         <Projects />
         <About />
       </main>
       <Contact />
-    </>
+    </div>
   )
 }
