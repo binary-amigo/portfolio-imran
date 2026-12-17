@@ -1,0 +1,9 @@
+/* All site colours. h0 to h2 colour the heatmap, empty to busy. */
+:root {
+  color-scheme: light;
+  --page: #ededf0; --text: #111114; --soft: #5d5d68; --tile: #fff; --raised: #ededf0;
+  --brand: #111114; --brand-ink: #fff; --btn: #ff5c1f; --btn-ink: #111114;
+  --accent: #ff5c1f; --accent-ink: #111114; --strong: #111114;
+  --alt: #ffd9c7; --alt-ink: #111114; --alt-soft: #57392d; --alt-in: #ffc3a8;
+   --h0: #222227; --h1: #8a3a1c; --h2: #ffb38f;
+}
