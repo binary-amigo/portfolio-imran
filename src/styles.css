@@ -37,12 +37,22 @@ nav a:hover { background: var(--page); color: var(--text); }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* Hero: everything above fits one laptop screen */
-.hero { grid-template-rows: minmax(510px, calc(100svh - 236px)) auto; }
+/* Fills the screen below the nav (about 75px) with a small margin at the bottom. */
+.hero { grid-template-rows: minmax(510px, calc(100svh - 100px)); }
 .hero .brand { transition: background-color 0.9s, color 0.9s; }
 .on-fire .brand { --btn: #fff; --btn-ink: #000; background: var(--red); color: #fff; }
 .intro { grid-column: span 6; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
-.pitch { font-size: clamp(1.125rem, 1.55vw, 1.4375rem); line-height: 1.4; max-width: 34ch; }
-h1 { font-size: clamp(4rem, min(13.2vw, 34svh - 112px), 12.5rem); line-height: 0.86; letter-spacing: -0.055em; margin: 0 0 28px -0.04em; }
+.intro-top { display: grid; gap: clamp(22px, 3vh, 34px); }
+.pitch { font-size: clamp(1.125rem, 1.55vw, 1.4375rem); line-height: 1.4; }
+/* Quick facts under the pitch, split by hairlines. */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 24px; }
+.facts > * { display: grid; gap: 2px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / 0.18); color: inherit; text-decoration: none; }
+.facts span { font-size: 0.875rem; opacity: 0.6; }
+.facts strong { font-size: 1.125rem; font-weight: 650; font-stretch: 112%; letter-spacing: -0.02em; }
+.facts a strong { transition: color 0.2s; }
+.facts a:hover strong { color: var(--accent); }
+.on-fire .facts a:hover strong { color: inherit; text-decoration: underline; }
+h1 { font-size: clamp(4rem, min(14vw, 38svh - 112px), 13.5rem); line-height: 0.86; letter-spacing: -0.055em; margin: 0 0 28px -0.04em; }
 .live { grid-column: span 6; position: relative; padding: 0; display: flex; flex-direction: column; }
 .heatmap { flex: 1; width: 100%; height: 0; min-height: 260px; display: block; }
 .live-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px var(--pad) 18px; }
@@ -53,14 +63,17 @@ h1 { font-size: clamp(4rem, min(13.2vw, 34svh - 112px), 12.5rem); line-height: 0
 .entry strong { margin-right: 4px; }
 .entry:not(:nth-last-child(-n + 3)) { display: none; }
 @keyframes arrive { from { opacity: 0; transform: translateY(12px); } }
-.third { grid-column: span 4; }
-.fact { display: grid; gap: 2px; padding-block: 20px; text-decoration: none; }
-.fact span { color: var(--soft); }
-.fact.white span { color: var(--alt-soft); }
-.fact strong { font-size: 1.375rem; font-weight: 650; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1.2; }
 
-/* Projects */
-.project { display: flex; flex-direction: column; gap: 26px; }
+/* Projects. Each card wears its own project's colours (see the .t-* themes below). */
+.project { position: relative; display: flex; flex-direction: column; gap: 26px; background: var(--c-bg); color: var(--c-ink); }
+.card-link { color: inherit; text-decoration: none; }
+.card-link::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.card-link:focus-visible { outline: none; }
+.card-link:focus-visible::after { outline: 3px solid var(--c-ink); outline-offset: -3px; border-radius: 28px; }
+.linked { transition: transform 0.25s, box-shadow 0.25s; }
+/* Hover: the card lifts onto a hard black shadow (Word Ladder's neo-brutal style, for every card). --ring keeps a card's hairline border. */
+.project { box-shadow: var(--ring, 0 0 #0000); }
+.linked:hover { transform: translate(-3px, -4px); box-shadow: 6px 7px 0 #000, var(--ring, 0 0 #0000); }
 .big { grid-column: span 7; }
 .mid { grid-column: span 5; }
 .small { grid-column: span 4; }
@@ -68,48 +81,134 @@ h1 { font-size: clamp(4rem, min(13.2vw, 34svh - 112px), 12.5rem); line-height: 0
 .big .art, .mid .art { min-height: 320px; }
 .small .art { flex: none; height: 232px; }
 .copy { display: grid; gap: 10px; }
-.small .copy { grid-template-rows: auto minmax(4.65em, auto) auto auto; }
-.copy p { color: var(--soft); max-width: 54ch; }
-.white .copy p { color: var(--alt-soft); }
-.brand .copy p { color: inherit; }
-.project .copy .stack { color: inherit; font-weight: 600; font-size: 0.9375rem; }
+.project .copy p { color: var(--c-soft); max-width: 54ch; }
 .big h3, .mid h3 { font-size: clamp(1.75rem, 2.6vw, 2.375rem); letter-spacing: -0.035em; }
-.copy .btn { justify-self: start; margin-top: 8px; }
-.small .copy .btn { min-height: 40px; padding: 0 18px; }
-.v-tutor { background: var(--alt-in); border-radius: 18px; padding: clamp(18px, 2.4vw, 36px); gap: 24px; }
-.v-tutor > p { background: #fff; padding: 14px 20px; border-radius: 20px 20px 20px 4px; justify-self: start; max-width: 34ch; line-height: 1.4; font-weight: 550; }
-.v-tutor ul { display: grid; gap: 12px; }
+
+/* Tech logos. Sits above the card link so each logo can show its name on hover. */
+.stack { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; justify-self: start; }
+.stack li { position: relative; display: grid; }
+.stack svg { width: 22px; height: 22px; fill: currentColor; opacity: 0.75; transition: opacity 0.2s, transform 0.2s; }
+.stack li:hover svg { opacity: 1; transform: translateY(-2px); }
+.stack li::after { content: attr(data-name); position: absolute; left: 50%; bottom: calc(100% + 8px); translate: -50% 4px; padding: 4px 9px; border-radius: 8px; background: var(--c-ink); color: var(--c-tip, #fff); font-size: 0.75rem; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s, translate 0.15s; }
+.stack li:hover::after { opacity: 1; translate: -50% 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Illustrations. useLoop adds .shown (and friends) step by step; transitions do the moving. */
+.art { --spring: cubic-bezier(0.3, 1.5, 0.5, 1); }
+
+/* Socratic Tutor: quiet grey-green, near-black ink, one green accent. */
+.t-tutor { --c-bg: #f5f6f5; --c-ink: #121613; --c-soft: #5b645e; --c-line: #dfe4e0; --c-accent: #0a7f52; --ring: inset 0 0 0 1px var(--c-line); }
+.t-tutor, .t-tutor h3 { font-family: 'Geist Variable', system-ui, sans-serif; }
+.t-tutor h3 { font-weight: 650; letter-spacing: -0.045em; }
+.v-tutor { position: relative; padding: clamp(18px, 2.4vw, 36px) 0; gap: 16px; }
+.v-tutor > :not(.rings) { position: relative; }
+/* Rings sit behind everything (z-index -1 inside the isolated card); the copy fades them out above the text. */
+.t-tutor { isolation: isolate; }
+.t-tutor .copy { margin: 0 calc(-1 * var(--pad)) calc(-1 * var(--pad)); padding: 8px var(--pad) var(--pad); background: linear-gradient(transparent, var(--c-bg) 40px); }
+.rings { position: absolute; z-index: -1; left: 50%; top: 50%; width: max(150%, 640px); translate: -50% -50%; stroke-width: 0.7; pointer-events: none; }
+.rings g { transform-box: view-box; transform-origin: 50% 50%; animation: turn 90s linear infinite; }
+.rings g:nth-child(2) { animation-direction: reverse; animation-duration: 70s; }
+.rings g:nth-child(3) { animation-duration: 55s; }
+@keyframes turn { to { rotate: 360deg; } }
+.v-tutor > p { background: #fff; box-shadow: 0 0 0 1px var(--c-line), 0 10px 30px -12px rgb(18 22 19 / 0.25); padding: 14px 20px; border-radius: 20px 20px 20px 4px; justify-self: start; max-width: 34ch; line-height: 1.4; font-weight: 550; }
+.v-tutor > .me { justify-self: end; background: var(--c-ink); color: #fff; border-radius: 20px 20px 4px 20px; opacity: 0; transform: translateY(10px) scale(0.96); transform-origin: bottom right; transition: opacity 0.35s, transform 0.45s var(--spring); }
+.v-tutor > .q { opacity: 0; transform: translateY(10px) scale(0.96); transform-origin: bottom left; transition: opacity 0.35s, transform 0.45s var(--spring); }
+.v-tutor > .shown { opacity: 1; transform: none; }
+.v-tutor ul { display: grid; gap: 12px; margin-top: 8px; }
 .v-tutor li { display: grid; grid-template-columns: 8.5em 1fr; gap: 14px; align-items: center; font-weight: 550; }
 .v-tutor li div { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-.v-tutor i { height: 20px; border-radius: 7px; background: #fff; }
-.v-tutor .on { background: var(--brand); }
-.v-ladder { justify-items: center; gap: 8px; }
-.v-ladder div { display: flex; gap: 8px; }
-.v-ladder b { width: 66px; aspect-ratio: 1; border-radius: 16px; display: grid; place-items: center; background: #303036; font-size: 1.75rem; font-weight: 700; }
-.v-ladder .new { background: var(--accent); color: var(--accent-ink); }
-.v-notes { position: relative; background: var(--raised); border-radius: 18px; overflow: hidden; }
-.v-notes p { position: absolute; width: 46%; min-width: max-content; min-height: 92px; padding: 12px 14px; border-radius: 12px; font-size: 0.9375rem; line-height: 1.35; font-weight: 550; }
-.v-notes p:nth-child(1) { left: 7%; top: 14%; background: #fff; }
-.v-notes div { position: absolute; left: 22%; top: 34%; width: 62%; height: 46%; border-radius: 12px; background: var(--strong); }
-.v-notes p:nth-child(3) { right: 6%; bottom: 9%; background: var(--accent); color: var(--accent-ink); }
+.v-tutor i { height: 20px; border-radius: 7px; background: var(--c-line); transition: background-color 0.3s; }
+.v-tutor .on { background: var(--c-ink); }
+.v-tutor .up { background: var(--c-accent); animation: pop 0.5s var(--spring); }
+@keyframes pop { 40% { transform: scaleY(1.5); } }
+
+/* Word Ladder: neo-brutalist. Plain white card, black outlines, hard shadows, pastel tiles. */
+.t-ladder { --c-bg: #fff; --c-ink: #000; --c-soft: #3a3a42; --main: #b6ace4; --mint: #97ee88; --lemon: #fed170;
+  outline: 2px solid #000; outline-offset: -2px; }
+.v-ladder { justify-items: center; gap: 10px; perspective: 600px; }
+/* Hidden rows take no space (the negative margin cancels the grid gap), so the stack stays centred as it grows. */
+.v-ladder div { display: flex; gap: 10px; height: 0; margin-top: -10px; opacity: 0; transform: scale(0.9); transition: height 0.4s, margin-top 0.4s, opacity 0.35s 0.1s, transform 0.35s 0.1s; }
+.v-ladder .shown { height: 56px; margin-top: 0; opacity: 1; transform: none; }
+.v-ladder b { width: 56px; aspect-ratio: 1; border-radius: 8px; display: grid; place-items: center; background: #fff; color: #000; border: 2px solid #000; box-shadow: 3px 3px 0 #000; font-size: 1.6rem; font-weight: 800; transition: background-color 0.3s; }
+.v-ladder div:first-child b { background: var(--main); }
+.v-ladder .new { background: var(--lemon); transform: rotateX(90deg); transition: transform 0.5s 0.15s var(--spring), background-color 0.3s; }
+.v-ladder .shown .new { transform: none; }
+.v-ladder.solved div:last-child b { background: var(--mint); }
+
+/* Sticky Notes: light. The app's pastel blue note as the card, its green and yellow notes, a light window. */
+.t-notes { --c-bg: #eaf4ff; --c-ink: #17222d; --c-soft: #4a5868;
+  background: linear-gradient(160deg, #f3f9ff, #d8ebff); }
+.v-notes { position: relative; }
+.v-notes p { position: absolute; width: 46%; min-width: max-content; min-height: 92px; padding: 10px 14px; border-top: 16px solid; border-radius: 3px; font-size: 0.9375rem; line-height: 1.35; font-weight: 550; box-shadow: 0 0 0 1px rgb(23 34 45 / 0.08), 0 12px 24px -8px rgb(23 34 45 / 0.25); }
+.v-notes p:nth-child(1) { left: 7%; top: 14%; background: #dcf5c4; border-color: #bfe89b; color: #1f2a17; }
+.v-notes div { position: absolute; left: 22%; top: 34%; width: 62%; height: 46%; border-radius: 8px; background: #fff; border-top: 22px solid #e6ecf2; box-shadow: 0 0 0 1px rgb(23 34 45 / 0.1), 0 16px 30px -10px rgb(23 34 45 / 0.3); animation: drift 6s ease-in-out infinite alternate; }
+.v-notes div::before { content: ''; position: absolute; left: 10px; top: -15px; width: 8px; height: 8px; border-radius: 50%; background: #ee6a5f; box-shadow: 13px 0 #f5be4f, 26px 0 #62c554; }
+.v-notes p:nth-child(3) { right: 6%; bottom: 9%; background: #fff7b0; border-color: #fde96e; color: #2d2a1e; animation: bob 3s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translate(-16%, -10%); } to { transform: translate(10%, 8%); } }
+@keyframes bob { to { transform: translateY(-6px) rotate(-1.5deg); } }
+
+/* AcePrep: soft grey gradient with the purple, cyan and coral of its illustrations. */
+.t-chat { --c-bg: #eceef2; --c-ink: #111; --c-soft: #4b5160; --purple: #c68bd8; --cyan: #56dce8; --coral: #f8a99b;
+  background: linear-gradient(160deg, #f6f7f9, #dfe2e8); }
 .v-chat { gap: 8px; justify-items: start; font-size: 0.9375rem; }
-.v-chat p { background: var(--raised); padding: 11px 16px; border-radius: 18px 18px 18px 4px; max-width: 88%; line-height: 1.4; }
-.v-chat .me { justify-self: end; background: var(--accent); color: var(--accent-ink); border-radius: 18px 18px 4px 18px; }
+.v-chat p { background: #fff; padding: 11px 16px; border-radius: 18px 18px 18px 4px; max-width: 88%; line-height: 1.4; box-shadow: 0 4px 14px -6px rgb(17 17 17 / 0.18); border-left: 4px solid var(--cyan); opacity: 0; transform: translateY(8px) scale(0.96); transform-origin: bottom left; transition: opacity 0.3s, transform 0.4s var(--spring); }
+.v-chat p:last-child { border-left-color: var(--coral); }
+.v-chat .me { justify-self: end; background: var(--purple); color: #1b1b1b; border-left: 0; border-radius: 18px 18px 4px 18px; transform-origin: bottom right; }
+.v-chat .shown { opacity: 1; transform: none; }
+.dots { display: flex; gap: 4px; height: 1.4em; align-items: center; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.4; animation: blink 0.9s infinite; }
+.dots i:nth-child(2) { animation-delay: 0.15s; }
+.dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes blink { 30% { opacity: 1; transform: translateY(-3px); } }
+
+/* Email Verifier (LowBounce): warm paper, faint grid, rust accent, mono input, green "yes". */
+.t-verify { --c-bg: #faf8f5; --c-ink: #1c1917; --c-soft: #5c544e; --c-line: #e7e2dc; --c-accent: #c2410c; --valid: #4d7c0f;
+  background-image: linear-gradient(#f1ede8 1px, transparent 1px), linear-gradient(90deg, #f1ede8 1px, transparent 1px); background-size: 32px 32px;
+  --ring: inset 0 0 0 1px var(--c-line); }
 .v-verify { gap: 18px; }
-.v-verify > p { background: var(--raised); border-radius: 99px; padding: 13px 20px; font-weight: 600; }
+.v-verify > p { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--c-line); border-radius: 14px; padding: 12px 12px 12px 16px; font: 500 0.875rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.v-verify span { clip-path: inset(0 100% 0 0); }
+.v-verify .typed { clip-path: inset(0); transition: clip-path 1.1s steps(19); }
+.v-verify b { background: color-mix(in srgb, var(--valid) 12%, #fff); color: var(--valid); border: 1px solid color-mix(in srgb, var(--valid) 45%, transparent); border-radius: 8px; padding: 2px 9px; font-weight: 700; opacity: 0; transform: scale(0.5); transition: opacity 0.25s, transform 0.4s var(--spring); }
+.v-verify b.shown { opacity: 1; transform: none; }
 .v-verify ul { display: grid; gap: 8px; padding-left: 8px; font-weight: 550; }
-.v-verify li::before { content: ''; display: inline-block; width: 0.75em; height: 0.4em; margin-right: 11px; vertical-align: 0.22em; border: solid var(--accent); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+.v-verify li { opacity: 0.3; transition: opacity 0.3s; }
+.v-verify li.shown { opacity: 1; }
+.v-verify li::before { content: ''; display: inline-block; width: 0.75em; height: 0.4em; margin-right: 11px; vertical-align: 0.22em; border: solid var(--c-accent); border-width: 0 0 3px 3px; transform: rotate(-45deg) scale(0); transition: transform 0.4s var(--spring); }
+.v-verify li.shown::before { transform: rotate(-45deg) scale(1); }
 
-/* Skills and experience */
-.skills { grid-column: span 7; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 36px; align-content: space-between; }
-dt { color: var(--soft); margin-bottom: 4px; }
-dd { font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
-.history { grid-column: span 5; display: grid; gap: 30px; }
-.history span, .history p { color: var(--soft); }
-.history h3 { font-size: 1.25rem; margin: 4px 0 6px; }
+/* About: experience timeline and toolbox */
+.eyebrow { font-size: 0.8125rem; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase; opacity: 0.6; }
 
-.job { grid-column: span 12; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 10px 36px; align-items: baseline; }
-.job p { color: var(--soft); max-width: 70ch; }
+.work { grid-column: span 12; display: grid; gap: 30px; align-content: start; padding: clamp(26px, 3vw, 44px); }
+.timeline { list-style: none; display: grid; gap: 34px; }
+.timeline li { position: relative; display: grid; gap: 4px; padding-left: 34px; }
+/* Dot per job, and a line down to the next one. */
+.timeline li::before { content: ''; position: absolute; left: 0; top: 0.3em; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgb(255 255 255 / 0.45); box-sizing: border-box; }
+.timeline li:not(:last-child)::after { content: ''; position: absolute; left: 6px; top: calc(0.3em + 22px); bottom: -26px; width: 2px; border-radius: 2px; background: rgb(255 255 255 / 0.14); }
+/* Wide screens: roles side by side, the line running across from dot to dot. */
+@media (min-width: 861px) {
+  .timeline { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 48px; }
+  .timeline li { padding: 34px 0 0; align-content: start; }
+  .timeline li::before { top: 0; }
+  .timeline li:not(:last-child)::after { left: 26px; right: -36px; top: 6px; bottom: auto; width: auto; height: 2px; }
+}
+.timeline .now::before { background: var(--accent); border-color: var(--accent); animation: ping 2.2s ease-out infinite; }
+@keyframes ping { from { box-shadow: 0 0 0 0 rgb(255 92 31 / 0.55); } 70%, to { box-shadow: 0 0 0 12px rgb(255 92 31 / 0); } }
+.when { display: flex; align-items: center; gap: 10px; font-size: 0.9375rem; opacity: 0.65; }
+.now .when { opacity: 1; }
+.badge { background: var(--accent); color: var(--accent-ink); border-radius: 99px; padding: 1px 9px; font-size: 0.75rem; font-weight: 700; }
+.timeline h3 { font-size: clamp(1.375rem, 2vw, 1.75rem); letter-spacing: -0.03em; margin-top: 4px; }
+.org { font-weight: 600; opacity: 0.85; }
+.blurb { margin-top: 10px; opacity: 0.7; max-width: 58ch; line-height: 1.55; }
+
+.toolbox { grid-column: span 12; display: grid; padding: clamp(26px, 3vw, 44px); }
+.toolbox .eyebrow { margin-bottom: 14px; }
+.toolbox .row { display: grid; grid-template-columns: 13em minmax(0, 1fr); gap: 10px 24px; align-items: center; padding: 16px 0; border-top: 1px solid var(--raised); }
+.toolbox h3 { font-size: 1rem; font-weight: 600; color: var(--soft); }
+.toolbox ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.toolbox li { background: var(--raised); border-radius: 99px; padding: 7px 14px; font-size: 0.9375rem; font-weight: 600; transition: background-color 0.2s, color 0.2s; }
+.toolbox li:hover { background: var(--accent); color: var(--accent-ink); }
 
 /* Contact */
 footer { margin-top: clamp(72px, 9vw, 120px); }
@@ -126,7 +225,7 @@ footer small { display: block; margin: 20px 4px 0; color: var(--soft); font-size
 }
 @media (max-width: 860px) {
   .hero { grid-template-rows: none; }
-  .intro, .live, .skills, .history { grid-column: span 12; }
+  .intro, .live { grid-column: span 12; }
   .intro { min-height: 440px; }
   .live { height: 440px; }
   h1 { font-size: clamp(4rem, 21vw, 9rem); }
@@ -134,15 +233,14 @@ footer small { display: block; margin: 20px 4px 0; color: var(--soft); font-size
 @media (max-width: 600px) {
   .tile { border-radius: 22px; }
   nav a { padding: 9px 13px; }
-  .small, .small:last-child, .third { grid-column: span 12; }
-  .job { grid-template-columns: minmax(0, 1fr); }
+  .small, .small:last-child { grid-column: span 12; }
   .v-tutor li { grid-template-columns: 6.6em 1fr; }
-  .fact { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .fact strong { font-size: 1.125rem; text-align: right; }
-  .skills { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .toolbox .row { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .entry { animation: none; }
   .hero .brand { transition: none; }
+  .v-notes div, .v-notes p, .dots i, .v-tutor .up, .rings g, .timeline .now::before { animation: none; }
+  .linked, .linked:hover { transition: none; transform: none; }
 }

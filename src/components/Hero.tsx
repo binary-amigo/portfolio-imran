@@ -21,10 +21,23 @@ export default function Hero() {
   return (
     <div className={onFire ? 'grid hero on-fire' : 'grid hero'}>
       <div className="tile brand intro">
-        <p className="pitch">
-          Hi, I'm a software engineer in Bengaluru. I like building AI tools that are actually
-          useful, small apps I want to use myself, and the odd word game.
-        </p>
+        <div className="intro-top">
+          <p className="pitch">Software engineer building AI tools.</p>
+          <div className="facts">
+            <a href="#projects">
+              <span>Latest project</span>
+              <strong>Socratic Tutor</strong>
+            </a>
+            <div>
+              <span>My time in Bengaluru</span>
+              <strong><LocalTime /></strong>
+            </div>
+            <a href="#contact">
+              <span>Open to roles</span>
+              <strong>India or remote</strong>
+            </a>
+          </div>
+        </div>
         <div>
           <h1>Imran Khan</h1>
           <div className="actions">
@@ -50,19 +63,6 @@ export default function Hero() {
           </button>
         </div>
       </section>
-
-      <a className="tile third fact" href="#projects">
-        <span>Latest project</span>
-        <strong>Socratic Tutor</strong>
-      </a>
-      <div className="tile third fact">
-        <span>My time in Bengaluru</span>
-        <strong><LocalTime /></strong>
-      </div>
-      <a className="tile third fact white" href="#contact">
-        <span>Open to roles</span>
-        <strong>India or remote</strong>
-      </a>
     </div>
   )
 }

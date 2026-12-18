@@ -6,7 +6,7 @@ export default function Contact() {
       <div className="tile brand contact">
         <div>
           <h2>Let's talk</h2>
-          <p>I'm open to roles at AI, devtools and infrastructure startups, in India or remote. Write to me at {links.email}.</p>
+          <p>Open to AI, devtools and infra roles, in India or remote.</p>
         </div>
         <div className="actions">
           <a className="btn solid" href={`mailto:${links.email}`}>Email me</a>
