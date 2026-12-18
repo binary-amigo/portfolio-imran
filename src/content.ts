@@ -1,3 +1,5 @@
+import type { Tech } from './tech'
+
 export const links = {
   github: 'https://github.com/binary-amigo',
   email: 'imrankh8602@gmail.com',
@@ -11,46 +13,51 @@ export type Visual = 'tutor' | 'ladder' | 'chat' | 'verify' | 'notes'
 export const projects: {
   name: string
   text: string
-  stack: string
+  stack: Tech[]
   visual: Visual
   size: string
   code?: string
+  /** Live site. Clicking the card opens this, or the code if there is none. */
+  live?: string
 }[] = [
   {
     name: 'Socratic Tutor',
-    text: "Teaches you any topic by asking one question at a time, with Claude as the tutor. Your level only goes up when you can recall the answer. Built on Jane Street's open-source tutoring skill.",
-    stack: 'React, Node, Postgres, Claude',
+    text: 'Learn any topic, one question at a time.',
+    stack: ['react', 'node', 'postgres', 'claude'],
     visual: 'tutor',
-    size: 'white big',
+    size: 'big',
     code: 'https://github.com/binary-amigo/socratic-tutor',
+    live: 'https://socratic-tutor-tau.vercel.app/',
   },
   {
     name: 'Word Ladder',
-    text: 'A word game. Change one letter at a time until you reach the target, in as few moves as you can. There is a new daily puzzle for everyone.',
-    stack: 'React, TypeScript, Tailwind',
+    text: 'Reach the target word, letter by letter.',
+    stack: ['react', 'typescript', 'tailwind'],
     visual: 'ladder',
-    size: 'brand mid',
+    size: 'mid',
+    live: 'https://word-ladder-pi.vercel.app/',
   },
   {
     name: 'Sticky Notes',
-    text: 'Desktop notes for Ubuntu that float above your windows, or sit quietly behind them.',
-    stack: 'Python, GTK, Flatpak',
+    text: 'Notes that float above your windows.',
+    stack: ['python', 'gtk', 'flatpak'],
     visual: 'notes',
     size: 'small',
     code: 'https://github.com/binary-amigo/sticky-notes',
   },
   {
     name: 'AcePrep',
-    text: 'Mock interviews with an AI that asks follow-up questions, plus a question bank.',
-    stack: 'React, Node, MongoDB, Gemini',
+    text: 'AI mock interviews with real follow-ups.',
+    stack: ['react', 'node', 'mongodb', 'gemini'],
     visual: 'chat',
     size: 'small',
     code: 'https://github.com/binary-amigo/Aceprep',
+    live: 'https://aceprep-phi.vercel.app/',
   },
   {
     name: 'Email Verifier',
-    text: 'Checks whether an email address really exists, without sending it anything.',
-    stack: 'Next.js, TypeScript, Docker',
+    text: 'Verifies emails without sending any.',
+    stack: ['next', 'typescript', 'docker'],
     visual: 'verify',
     size: 'small',
   },
@@ -65,20 +72,19 @@ export const skills = [
   ['AI', 'LLM integration, MCP servers, AI coding agents'],
 ]
 
-export const history = [
+export const experience = [
   {
     when: 'Jun 2025 to now',
-    what: 'Software Development Engineer',
-    where: 'Codifinary Technologies, Bengaluru',
+    role: 'Software Development Engineer',
+    org: 'Codifinary Technologies',
+    place: 'Bengaluru',
+    now: true,
+    text: "I'm a founding engineer at an observability startup. I work across Go services, React dashboards and data pipelines, and on an AI assistant that helps engineers find out why something broke.",
   },
   {
     when: 'Feb to May 2025',
-    what: 'Software Development Intern',
-    where: 'Codifinary Technologies, remote',
-  },
-  {
-    when: 'B.Tech, CGPA 8.45',
-    what: 'Computer Science and Engineering',
-    where: 'Lakshmi Narain College of Technology Excellence, Bhopal',
+    role: 'Software Development Intern',
+    org: 'Codifinary Technologies',
+    place: 'Remote',
   },
 ]

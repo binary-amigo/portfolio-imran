@@ -1,34 +1,37 @@
-import { history, skills } from '../content'
+import { experience, skills } from '../content'
 
 export default function About() {
   return (
     <section id="about">
       <h2>A bit about me</h2>
       <div className="grid">
-        <dl className="tile skills">
+        <div className="tile brand work">
+          <p className="eyebrow">Experience</p>
+          <ol className="timeline">
+            {experience.map((job) => (
+              <li key={job.role} className={job.now ? 'now' : undefined}>
+                <p className="when">
+                  {job.when}
+                  {job.now && <span className="badge">Now</span>}
+                </p>
+                <h3>{job.role}</h3>
+                <p className="org">{job.org}, {job.place}</p>
+                {job.text && <p className="blurb">{job.text}</p>}
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="tile toolbox">
+          <p className="eyebrow">Toolbox</p>
           {skills.map(([group, list]) => (
-            <div key={group}>
-              <dt>{group}</dt>
-              <dd>{list}</dd>
+            <div key={group} className="row">
+              <h3>{group}</h3>
+              <ul>
+                {list.split(', ').map((s) => <li key={s}>{s}</li>)}
+              </ul>
             </div>
           ))}
-        </dl>
-        <ol className="tile history">
-          {history.map((h) => (
-            <li key={h.what}>
-              <span>{h.when}</span>
-              <h3>{h.what}</h3>
-              <p>{h.where}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="tile job">
-          <h3>My day job</h3>
-          <p>
-            I'm a founding engineer at an observability startup. I work across Go services, React
-            dashboards and data pipelines, and on an AI assistant that helps engineers find out why
-            something broke.
-          </p>
         </div>
       </div>
     </section>
